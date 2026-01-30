@@ -1,0 +1,23 @@
+     {{!--  Login Page
+     ------------------------------------------------------------
+     En enkel sida där användaren loggar in.
+     Skickar POST-förfrågan till /login som hanteras i auth.js. --}}
+
+<h2>Login</h2>
+
+<form method="post" action="/login">
+  <div class="grid-2">
+    <div class="card">
+      <label>Username</label>
+      <input name="username" required>
+
+      <label>Password</label>
+      <input type="password" name="password" required>
+
+      <div class="row" style="margin-top:1rem; gap:.6rem;">
+        <button class="btn primary">Login</button>
+        <a class="btn" href="/">Cancel</a>
+      </div>
+    </div>
+  </div>
+</form>

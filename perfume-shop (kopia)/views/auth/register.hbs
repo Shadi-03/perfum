@@ -1,0 +1,37 @@
+     {{!--  Register Page
+     ------------------------------------------------------------
+     Denna vy visar ett formulär för att skapa ett nytt konto.
+     När användaren skickar formuläret (POST till /register),
+     hanteras datan i auth.js där en ny användare skapas i databasen. --}}
+
+<h2>Register</h2>
+
+<!--  Formulär som skickar data till servern via POST -->
+<form method="post" action="/register">
+
+  <!--  Layout med grid (två kolumner) för snygg formatering -->
+  <div class="grid-2">
+    <!--  Kortcontainer som innehåller alla inputfält -->
+    <div class="card">
+
+      <!--  Fält för användarnamn -->
+      <label>Username</label>
+      <!-- kräver minst 3 tecken -->
+      <input name="username" required minlength="3">
+
+      <!--  Fält för lösenord -->
+      <label>Password</label>
+      <!-- kräver minst 6 tecken -->
+      <input type="password" name="password" required minlength="6">
+
+      <!--  Knappsektion -->
+      <div class="row" style="margin-top:1rem; gap:.6rem;">
+        <!--  Skapar kontot (skickar formuläret) -->
+        <button class="btn primary">Create Account</button>
+
+        <!--  Länk för att gå tillbaka till inloggningssidan -->
+        <a class="btn" href="/login">Back to Login</a>
+      </div>
+    </div>
+  </div>
+</form>

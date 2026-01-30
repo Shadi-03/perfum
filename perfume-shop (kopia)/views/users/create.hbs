@@ -1,0 +1,40 @@
+     {{!--  Create User Page
+     ------------------------------------------------------------
+     Denna vy används av admin för att skapa nya användare.
+     Man anger användarnamn, lösenord och väljer roll (user/admin).
+     Formuläret skickas till /users/create via POST. --}}
+
+<h2>Create User</h2>
+
+<!--  Formulär för att skapa en ny användare -->
+<form method="post" action="/users/create">
+  <div class="grid-2">
+    <div class="card">
+
+      <!--  Användarnamn -->
+      <label>Username</label>
+      <input name="username" required>
+
+      <!--  Lösenord -->
+      <label>Password</label>
+      <input type="password" name="password" required>
+
+      <!--  Rollval -->
+      <!-- Admin väljer om kontot ska vara en vanlig användare eller admin -->
+      <label>Role</label>
+      <select name="role">
+        <option value="user">user</option>
+        <option value="admin">admin</option>
+      </select>
+
+      <!--  Knappar för åtgärd -->
+      <div class="row" style="margin-top:1rem; gap:.6rem;">
+        <!-- Skickar formuläret för att skapa användaren -->
+        <button class="btn primary">Create</button>
+        <!-- Avbryt och gå tillbaka till användarlistan -->
+        <a class="btn" href="/users">Cancel</a>
+      </div>
+
+    </div>
+  </div>
+</form>

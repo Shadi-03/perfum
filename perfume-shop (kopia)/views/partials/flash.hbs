@@ -1,0 +1,13 @@
+     {{!--  Flash Messages Partial
+     ------------------------------------------------------------
+     Den här partialen används för att visa tillfälliga meddelanden
+     (t.ex. "Product created", "Login failed", "User deleted").
+     Dessa lagras i `req.session.flash` på serversidan och
+     rensas automatiskt efter att de har visats. --}}
+
+{{#if flash}}
+  <!--  flash.type (success/error) styr färg och stil via CSS -->
+  <div class="flash {{flash.type}}">
+    {{flash.msg}}  <!--  Själva meddelandetexten -->
+  </div>
+{{/if}}

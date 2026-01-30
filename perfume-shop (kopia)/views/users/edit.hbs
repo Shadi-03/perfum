@@ -1,0 +1,50 @@
+     {{!--  Edit User Page
+     ------------------------------------------------------------
+     Denna sida används av admin för att redigera befintliga användare.
+     Admin kan ändra användarnamn, roll och eventuellt byta lösenord.
+     Om lösenordsfältet lämnas tomt behålls det gamla. --}}
+
+<h2>Edit User</h2>
+
+<!--  Formulär för redigering -->
+<form method="post" action="/users/edit/{{user.id}}">
+  <div class="grid-2">
+    <div class="card">
+
+      <!--  Användarnamn -->
+      <!-- Fältet är förifyllt med nuvarande användarnamn -->
+      <label>Username</label>
+      <input
+        name="username"
+        value="{{user.username}}"
+        required
+        minlength="3">
+
+      <!--  Roll (user eller admin) -->
+      <!-- Helpern (eq) markerar aktuell roll som selected -->
+      <label>Role</label>
+      <select name="role">
+        <option value="user" {{#if (eq user.role "user")}}selected{{/if}}>user</option>
+        <option value="admin" {{#if (eq user.role "admin")}}selected{{/if}}>admin</option>
+      </select>
+
+      <!--  Nytt lösenord (valfritt) -->
+      <!-- Om fältet lämnas tomt, uppdateras inte lösenordet -->
+      <label>New Password <span class="hint">(leave blank to keep current)</span></label>
+      <input
+        type="password"
+        name="password"
+        minlength="6"
+        placeholder="••••••••">
+
+      <!--  Knappar för att spara eller avbryta -->
+      <div class="row" style="margin-top:1rem; gap:.6rem;">
+        <!-- Sparar ändringarna -->
+        <button class="btn primary">Save</button>
+        <!-- Återgår till användarlistan utan att spara -->
+        <a class="btn" href="/users">Cancel</a>
+      </div>
+
+    </div>
+  </div>
+</form>

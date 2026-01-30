@@ -1,0 +1,55 @@
+     {{!--  Categories List Page
+     ------------------------------------------------------------
+     Denna sida visar alla parfymkategorier i en tabell.
+     Endast admin kan se den.  
+     Här kan man skapa, redigera och ta bort kategorier. --}}
+
+<h2>Categories</h2>
+
+<!--  Knapp för att lägga till en ny kategori -->
+<p>
+  <a class="btn" href="/categories/create">+ Create category</a>
+</p>
+
+<!--  Tabell som visar alla kategorier -->
+<table class="table">
+  <thead>
+    <tr>
+      <!-- Kolumnrubriker -->
+      <th>ID</th>
+      <th>Name</th>
+      <th style="width:220px">Actions</th> <!-- Redigera / Ta bort -->
+    </tr>
+  </thead>
+
+  <tbody>
+    <!--  Loopar igenom alla kategorier i variabeln 'items' -->
+    {{#each items}}
+    <tr>
+      <!--  Visar ID och namn för varje kategori -->
+      <td>{{id}}</td>
+      <td>{{name}}</td>
+
+      <!--  Knappar för att redigera eller ta bort kategorin -->
+      <td class="actions">
+        <!--  Redigeringsknapp -->
+        <a class="btn outline chip" href="/categories/edit/{{id}}">Edit</a>
+
+        <!--  Formulär för att ta bort kategorin -->
+        <form class="inline" method="post" action="/categories/delete/{{id}}">
+          <button
+            class="btn danger-soft chip"
+            onclick="return confirm('Delete category?')"  
+          >Delete
+          </button>
+        </form>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+<!-- Om inga kategorier finns visas detta meddelande -->
+{{#unless items.length}}
+  <p class="hint">No categories yet.</p>
+{{/unless}}

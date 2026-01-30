@@ -1,0 +1,65 @@
+{{!-- ============================================================
+      Admin Dashboard
+     ------------------------------------------------------------
+     Denna vy visar en översikt för administratören över
+     hela webbplatsen: antal produkter, märken, kategorier och användare.
+     Den använder data från `stats`-objektet som skickas från
+     `admin.js`-routern.
+     ============================================================ --}}
+
+<h2>Admin</h2>
+
+<!--  Grid-layout med fyra sektioner (Products, Brands, Categories, Users) -->
+<div class="grid-3">
+  
+  {{!--  PRODUCTS-SEKTION --}}
+  <section class="card">
+    <h3>Products</h3>
+    <!-- Visar totalt antal produkter -->
+    <p>Total: <strong>{{stats.products}}</strong></p>
+    <div class="row">
+      <!-- Länk till produktsidan med lista -->
+      <a class="btn primary" href="/products">List</a>
+      <!-- Länk för att skapa en ny produkt -->
+      <a class="btn" href="/products/create/new">Create</a>
+    </div>
+  </section>
+
+  {{!--  BRANDS-SEKTION --}}
+  <section class="card">
+    <h3>Brands</h3>
+    <!-- Totalt antal registrerade märken -->
+    <p>Total: <strong>{{stats.brands}}</strong></p>
+    <div class="row">
+      <!-- Länk för att hantera märken -->
+      <a class="btn" href="/brands">Manage</a>
+      <!-- Länk för att skapa nytt märke -->
+      <a class="btn" href="/brands/create">Create</a>
+    </div>
+  </section>
+
+  {{!--  CATEGORIES-SEKTION --}}
+  <section class="card">
+    <h3>Categories</h3>
+    <!-- Totalt antal kategorier -->
+    <p>Total: <strong>{{stats.categories}}</strong></p>
+    <div class="row">
+      <!-- Hantera eller skapa kategorier -->
+      <a class="btn" href="/categories">Manage</a>
+      <a class="btn" href="/categories/create">Create</a>
+    </div>
+  </section>
+
+  {{!--  USERS-SEKTION --}}
+  <section class="card">
+    <h3>Users</h3>
+    <!-- Totalt antal användare (admin + user) -->
+    <p>Total: <strong>{{stats.users}}</strong></p>
+    <div class="row">
+      <!-- Hantera användare -->
+      <a class="btn" href="/users">Manage</a>
+      <!-- Skapa ny användare -->
+      <a class="btn" href="/users/create">Create</a>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,33 @@
+<h2>Users</h2>
+
+<div class="row" style="margin-bottom:1rem; gap:.6rem;">
+  <a class="btn primary" href="/users/create">Create User</a>
+  <a class="btn" href="/admin">Back to Admin</a>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Username</th>
+      <th>Role</th>
+      <!-- Vi tar bort rubriken "Actions" -->
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each users}}
+      <tr>
+        <td>{{id}}</td>
+        <td>{{username}}</td>
+        <td>{{role}}</td>
+        <td class="actions">
+          <a class="btn chip outline" href="/users/edit/{{id}}">Edit</a>
+          <form class="inline" method="post" action="/users/delete/{{id}}" onsubmit="return confirm('Delete user?')">
+            <button class="btn chip danger-soft">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>

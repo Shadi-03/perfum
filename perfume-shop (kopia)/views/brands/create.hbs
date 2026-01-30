@@ -1,0 +1,20 @@
+     {{!--  Create Brand Page
+     ------------------------------------------------------------
+     Denna vy används av admin för att lägga till ett nytt varumärke.
+     Formuläret skickas med POST till /brands/create som hanteras i
+     routes/brands.js → router.post("/create") --}}
+
+<h2>Create Brand</h2>
+
+<!--  Formulär som skickar varumärkesnamn till servern -->
+<form method="post" action="/brands/create" class="card">
+  
+  <!--  Enkel input för märkesnamn -->
+  <label>
+    Name 
+    <input name="name" required />
+  </label>
+
+  <!--  Knapp för att spara -->
+  <button class="btn">Save</button>
+</form>

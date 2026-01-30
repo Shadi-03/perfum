@@ -1,0 +1,20 @@
+     {{!--  Create Category Page
+     ------------------------------------------------------------
+     Denna vy låter admin skapa en ny parfymkategori
+     (t.ex. "Summer", "Date Night", "Woody", osv).
+     Formuläret skickas via POST till /categories/create. --}}
+
+<h2>Create Category</h2>
+
+<!--  Formulär för att lägga till en ny kategori -->
+<form method="post" action="/categories/create" class="card">
+  
+  <!--  Inputfält för kategorins namn -->
+  <label>
+    Name
+    <input name="name" required />
+  </label>
+
+  <!--  Knapp för att spara den nya kategorin -->
+  <button class="btn">Save</button>
+</form>

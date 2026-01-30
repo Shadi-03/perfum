@@ -1,0 +1,36 @@
+<h2>Perfumes</h2>
+
+<div class="grid-3">
+  {{#each products}}
+  <article class="card">
+    <img src="{{image}}" alt="{{name}}" />
+    <h3>{{name}}</h3>
+    <p><strong>{{brand}}</strong> · {{#if categories}}{{categories}}{{else}}No category{{/if}}</p>
+    <p>${{price}}</p>
+
+    <div class="actions actions-card">
+      <a class="btn chip primary" href="/products/{{id}}">View</a>
+
+      {{#if ../user}}
+        {{#if (eq ../user.role "admin")}}
+          <a class="btn chip outline" href="/products/edit/{{id}}">Edit</a>
+          <form class="inline" method="post" action="/products/delete/{{id}}">
+            <button class="btn chip danger-soft" onclick="return confirm('Delete?')">Delete</button>
+          </form>
+        {{/if}}
+      {{/if}}
+    </div>
+  </article>
+  {{/each}}
+</div>
+
+{{!-- Pagination --}}
+<nav class="pagination">
+  {{#if (gt page 1)}}
+    <a href="/products?page={{add page -1}}">Prev</a>
+  {{/if}}
+  <span>Page {{page}} of {{totalPages}}</span>
+  {{#if (lt page totalPages)}}
+    <a href="/products?page={{add page 1}}">Next</a>
+  {{/if}}
+</nav>

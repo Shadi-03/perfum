@@ -1,0 +1,56 @@
+     {{!--  Brands List Page
+     ------------------------------------------------------------
+     Denna vy visar alla varumärken i en tabell.
+     Endast admin kan se den.  
+     Man kan skapa nya, redigera eller ta bort befintliga brands. --}}
+
+<h2>Brands</h2>
+
+<!--  Länk för att lägga till ett nytt varumärke -->
+<p>
+  <a class="btn" href="/brands/create">+ Create brand</a>
+</p>
+
+<!--  Tabell som visar alla brands -->
+<table class="table">
+  <thead>
+    <tr>
+      <!-- Kolumnrubriker -->
+      <th>ID</th>
+      <th>Name</th>
+      <th style="width:220px">Actions</th> <!-- Knapparna till höger -->
+    </tr>
+  </thead>
+
+  <tbody>
+    <!--  Loopar igenom alla varumärken i 'items' -->
+    {{#each items}}
+    <tr>
+      <!--  Visar ID och namn från databasen -->
+      <td>{{id}}</td>
+      <td>{{name}}</td>
+
+      <!--  Åtgärder (Redigera / Ta bort) -->
+      <td class="actions">
+        <!--  Länk till redigeringssidan för valt varumärke -->
+        <a class="btn outline chip" href="/brands/edit/{{id}}">Edit</a>
+
+        <!--  Formulär för att ta bort varumärket -->
+        <form class="inline" method="post" action="/brands/delete/{{id}}">
+          <button
+            class="btn danger-soft chip"
+            onclick="return confirm('Delete brand?')" 
+          >
+            Delete
+          </button>
+        </form>
+      </td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+<!-- Visas om det inte finns några brands -->
+{{#unless items.length}}
+  <p class="hint">No brands yet.</p>
+{{/unless}}

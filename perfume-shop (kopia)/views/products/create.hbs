@@ -1,0 +1,62 @@
+     {{!--  Create Product View
+     ------------------------------------------------------------
+     Den här sidan används av admin för att skapa en ny parfymprodukt.
+     Formuläret skickas till /products/create/new och stödjer bilduppladdning. --}}
+
+<h2>Create Product</h2>
+
+<!--  Formulär för att skapa ny produkt -->
+<!-- enctype="multipart/form-data" krävs för att kunna ladda upp bilder -->
+<form method="post" action="/products/create/new" enctype="multipart/form-data">
+  <div class="grid-2">
+    <div class="card">
+      
+      <!--  Produktnamn -->
+      <label>Name</label>
+      <input name="name" required>
+
+      <!--  Välj varumärke (hämtas från databasen via brands-tabellen) -->
+      <label>Brand</label>
+      <select name="brand_id" required>
+        {{#each brands}}
+          <option value="{{id}}">{{name}}</option>
+        {{/each}}
+      </select>
+
+      <!--  Välj flera kategorier (flervals-checkboxar) -->
+      <label>Categories (choose multiple)</label>
+      <div class="grid-3">
+        {{#each categories}}
+          <label class="row">
+            <input type="checkbox" name="category_ids" value="{{id}}">
+            <span>{{name}}</span>
+          </label>
+        {{/each}}
+      </div>
+
+      <!--  Pris (decimaltal med två decimaler) -->
+      <label>Price</label>
+      <input type="number" step="0.01" name="price" required>
+
+      <!--  Lagerantal -->
+      <label>Stock</label>
+      <input type="number" name="stock" value="0">
+
+      <!--  Bilduppladdning (endast bildfiler tillåts via accept="image/*") -->
+      <label>Image (upload)</label>
+      <input type="file" name="image" accept="image/*">
+
+      <!--  Beskrivning med stöd för radbrytningar -->
+      <!-- Placeholdern visar exempel på hur flera rader ser ut -->
+      <label>Description</label>
+      <textarea name="description" rows="6" placeholder="Line 1&#10;Line 2&#10;Line 3"></textarea>
+
+      <!--  Spara- och Avbrytknappar -->
+      <div class="row" style="margin-top:1rem; gap:.6rem;">
+        <button class="btn primary">Save</button>
+        <a class="btn" href="/products">Cancel</a>
+      </div>
+
+    </div>
+  </div>
+</form>

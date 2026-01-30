@@ -1,0 +1,20 @@
+     {{!--  Edit Brand Page
+     ------------------------------------------------------------
+     Denna vy låter admin ändra namnet på ett befintligt varumärke.
+     Data skickas till /brands/edit/:id där uppdateringen hanteras
+     i routes/brands.js → router.post("/edit/:id") --}}
+
+<h2>Edit Brand</h2>
+
+<!--  Formulär för att uppdatera ett varumärke -->
+<form method="post" action="/brands/edit/{{item.id}}" class="card">
+  
+  <!--  Inputfält för varumärkets namn (fylls med befintligt värde) -->
+  <label>
+    Name 
+    <input name="name" value="{{item.name}}" required />
+  </label>
+
+  <!--  Knapp för att spara ändringen -->
+  <button class="btn">Update</button>
+</form>

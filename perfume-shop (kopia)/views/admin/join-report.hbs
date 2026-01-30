@@ -1,0 +1,27 @@
+<h2>INNER JOIN Report (Products × Brands × Categories)</h2>
+<p class="hint">Endast produkter som har minst en kategori visas (INNER JOIN).</p>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Product ID</th>
+      <th>Product</th>
+      <th>Brand</th>
+      <th>Category</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each rows}}
+      <tr>
+        <td>{{product_id}}</td>
+        <td>{{product_name}}</td>
+        <td>{{brand_name}}</td>
+        <td>{{category_name}}</td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+{{#unless rows.length}}
+  <p class="hint">No rows — make sure products have categories and brands.</p>
+{{/unless}}

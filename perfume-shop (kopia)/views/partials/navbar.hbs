@@ -1,0 +1,52 @@
+     {{!--  Navbar Partial
+     ------------------------------------------------------------
+     Den här partialen visas överst på alla sidor.
+     Den innehåller länkar till olika delar av webbplatsen,
+     visar inloggningsstatus och döljer/visar admin-menyn
+     beroende på användarens roll. --}}
+
+<nav class="nav">
+  <!--  Logotyp + varumärke som leder till startsidan -->
+  <a href="/" class="brand">
+    <img src="/img/logo.png" alt="HS Logo" class="logo" />
+    <span>Perfume Shop</span>
+  </a>
+
+  <!--  Huvudlänkar för alla användare -->
+  <a href="/" class="{{#if (eqPath currentPath "/")}}active{{/if}}">Home</a>
+  <a href="/products" class="{{#if (startsWith currentPath "/products")}}active{{/if}}">List</a>
+  <a href="/about" class="{{#if (eqPath currentPath "/about")}}active{{/if}}">About</a>
+  <a href="/contact" class="{{#if (eqPath currentPath "/contact")}}active{{/if}}">Contact</a>
+
+  <!--  Flex-spacer som trycker login/admin-länkarna till höger -->
+  <div class="spacer"></div>
+
+  <!--  Om användaren är inloggad -->
+  {{#if user}}
+
+    <!--  Om användaren är admin: visa admin-menyn -->
+    {{#if (eq user.role "admin")}}
+      <a href="/admin" class="{{#if (startsWith currentPath "/admin")}}active{{/if}}">Admin</a>
+      <a href="/brands" class="{{#if (startsWith currentPath "/brands")}}active{{/if}}">Brands</a>
+      <a href="/categories" class="{{#if (startsWith currentPath "/categories")}}active{{/if}}">Categories</a>
+      <a href="/users" class="{{#if (startsWith currentPath "/users")}}active{{/if}}">Users</a>
+    {{/if}}
+
+    <!--  Visar inloggad användares namn och roll -->
+    <span class="status">
+      Logged in as <strong>{{user.username}}</strong> ({{user.role}})
+    </span>
+
+    <!--  Logout-knapp som skickar POST till /logout -->
+    <form class="inline" method="post" action="/logout">
+      <button class="btn">Logout</button>
+    </form>
+
+  {{else}}
+    <!--  Om ingen är inloggad: visa Login och Register -->
+    <a href="/login" class="{{#if (eqPath currentPath "/login")}}active{{/if}}">Login</a>
+    <a href="/register" class="btn {{#if (eqPath currentPath "/register")}}active{{/if}}">
+      Register
+    </a>
+  {{/if}}
+</nav>

@@ -1,0 +1,20 @@
+     {{!--  Edit Category Page
+     ------------------------------------------------------------
+     Denna vy låter admin ändra namnet på en befintlig kategori.
+     Sidan laddas med data från databasen (item.id & item.name).
+     När man trycker på "Update" skickas ändringen till servern via POST. --}}
+
+<h2>Edit Category</h2>
+
+<!--  Formulär för att uppdatera en befintlig kategori -->
+<form method="post" action="/categories/edit/{{item.id}}" class="card">
+
+  <!--  Inputfält för kategorins namn, förifyllt med nuvarande värde -->
+  <label>
+    Name 
+    <input name="name" value="{{item.name}}" required />
+  </label>
+
+  <!--  Knapp för att spara ändringarna -->
+  <button class="btn">Update</button>
+</form>

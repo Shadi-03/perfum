@@ -1,0 +1,51 @@
+     {{!--  Produktdetaljsida (product-detail.hbs)
+     ------------------------------------------------------------
+     Den här sidan visar en enskild parfym med alla detaljer:
+     bild, namn, varumärke, kategori(er), pris och beskrivning.
+     Om en admin är inloggad visas även knappar för redigering och radering. --}}
+
+<article class="product-detail">
+
+  <!--  Produktbild: visas från uppladdad fil eller URL i databasen -->
+  <img src="{{product.image}}" alt="{{product.name}}" />
+
+  <div>
+    <!--  Produktens namn -->
+    <h2>{{product.name}}</h2>
+
+    <!--  Visar varumärke och kategori(er) -->
+    <!-- Om produkten har kategorier skrivs de ut, annars visas "No category" -->
+    <p>
+      <strong>{{product.brand}}</strong> ·
+      {{#if product.categories}}
+        {{product.categories}}
+      {{else}}
+        No category
+      {{/if}}
+    </p>
+
+    <!--  Pris på parfymen -->
+    <p class="price">${{product.price}}</p>
+
+    <!--  Produktbeskrivning -->
+    <!-- "formatDescription"-helpern gör så att varje rad i beskrivningen blir ett <p>-stycke -->
+    <div class="description-text">
+      {{{formatDescription product.description}}}
+    </div>
+
+    <!--  Admin-funktioner -->
+    <!-- Detta block visas endast om den inloggade användaren är admin -->
+    {{#if (and ../user (eq ../user.role "admin"))}}
+      <div class="row">
+        <!--  Knapp för att redigera produkten -->
+        <a class="btn" href="/products/edit/{{product.id}}">Edit</a>
+
+        <!--  Formulär för att ta bort produkten -->
+        <!-- Bekräftelsedialog visas innan radering -->
+        <form class="inline" method="post" action="/products/delete/{{product.id}}">
+          <button class="btn danger" onclick="return confirm('Delete?')">Delete</button>
+        </form>
+      </div>
+    {{/if}}
+  </div>
+</article>

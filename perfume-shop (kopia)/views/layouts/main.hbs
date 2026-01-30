@@ -1,0 +1,39 @@
+     {{!--  Perfume Shop — Main Layout
+     ------------------------------------------------------------
+     Den här filen fungerar som den gemensamma layouten
+     (mall) för hela webbplatsen.
+     Alla sidor (home, products, admin, login, osv)
+     bäddas in i {{{body}}}-delen. --}}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--  Grundläggande metadata -->
+  <meta charset="utf-8" />
+
+  <!--  Sidtitel – visar t.ex. "Products · Perfume Shop" -->
+  <title>{{#if title}}{{title}} · {{/if}}Perfume Shop</title>
+
+  <!--  Gör sidan responsiv på mobila enheter -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!--  Länk till huvudstilmallen (styles.css) -->
+  <link href="/styles.css" rel="stylesheet" />
+</head>
+
+<body class="container">
+  <!--  Navbar-partial — visas överst på alla sidor -->
+  {{> navbar}}
+
+  <!-- ⚡ Flash-partial — visar tillfälliga meddelanden (t.ex. "Product created") -->
+  {{> flash}}
+
+  <!--  Huvudinnehåll — varje sida laddas in här -->
+  <main class="content">
+    {{{body}}}
+  </main>
+
+  <!--  Footer-partial — visas längst ned -->
+  {{> footer}}
+</body>
+</html>
